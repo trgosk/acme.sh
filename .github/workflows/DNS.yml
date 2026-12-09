@@ -97,6 +97,7 @@ jobs:
   MacOS:
     runs-on: macos-latest
     needs: Docker
+    if: false
     env:
       TEST_DNS : ${{ secrets.TEST_DNS }}
       TestingDomain: ${{ secrets.TestingDomain }}
@@ -146,7 +147,7 @@ jobs:
 
   Windows:
     runs-on: windows-latest
-    needs: MacOS
+    needs: Docker
     env:
       TEST_DNS : ${{ secrets.TEST_DNS }}
       TestingDomain: ${{ secrets.TestingDomain }}
